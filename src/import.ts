@@ -14,6 +14,59 @@ import {
 
 const IMG_RE = /\.(jpe?g|png|webp|gif|avif|bmp)$/i;
 
+// Public CORS proxies, tried in order, only when the user opts in. They let the
+// app fetch images from hosts that don't send CORS headers — at the cost of
+// routing the request URL through a third party. Used for direct image/.cbz/.zip
+// links, never for credentials or the OCR'd content (that stays local).
+const CORS_PROXIES: ((url: string) => string)[] = [
+  (u) => `https://corsproxy.io/?url=${encodeURIComponent(u)}`,
+  (u) => `https://api.allorigins.win/raw?url=${encodeURIComponent(u)}`,
+];
+
+// Heuristic: did we get an HTML web page instead of an image/archive? This is the
+// common mistake of pasting a reader-page URL rather than a direct image link.
+// Narrow on purpose so we don't misclassify XML/SVG-ish payloads as HTML.
+async function looksLikeHtml(blob: Blob): Promise<boolean> {
+  if (/^text\/html/i.test(blob.type)) return true;
+  const head = (await blob.slice(0, 256).text()).trim().toLowerCase();
+  return head.startsWith("<!doctype html") || head.startsWith("<html");
+}
+
+// Fetch one URL as a Blob. Tries a direct fetch first; if that fails (or is asked
+// to) and the user opted into a proxy, falls back through the CORS proxies.
+async function fetchAsBlob(url: string, useProxy: boolean): Promise<Blob> {
+  let direct: Response | null = null;
+  try {
+    direct = await fetch(url);
+  } catch {
+    direct = null; // network or CORS failure — fall through
+  }
+  if (direct && direct.ok) return direct.blob();
+
+  if (!useProxy) {
+    if (direct && !direct.ok) {
+      throw new Error(`Download failed (${direct.status}) for ${url}`);
+    }
+    throw new Error(
+      `Couldn't fetch ${url}. The host may block cross-site downloads (CORS). ` +
+        `Tick "Use a CORS proxy if blocked" and try again.`,
+    );
+  }
+
+  for (const proxy of CORS_PROXIES) {
+    try {
+      const res = await fetch(proxy(url));
+      if (res.ok) return res.blob();
+    } catch {
+      // try the next proxy
+    }
+  }
+  throw new Error(
+    `Couldn't fetch ${url}, even through a CORS proxy. The host may be blocking ` +
+      `downloads, or the link isn't a direct image/.cbz/.zip URL.`,
+  );
+}
+
 export interface ImportProgress {
   phase: "downloading" | "extracting" | "ocr" | "saving" | "done";
   page?: number;
@@ -59,23 +112,29 @@ async function filesToImageBlobs(
 async function urlsToImageBlobs(
   urls: string[],
   onProgress?: (p: ImportProgress) => void,
+  useProxy = false,
 ): Promise<{ name: string; blob: Blob }[]> {
   const out: { name: string; blob: Blob }[] = [];
   for (let i = 0; i < urls.length; i++) {
     const url = urls[i].trim();
     if (!url) continue;
     onProgress?.({ phase: "downloading", page: i + 1, totalPages: urls.length });
-    let res: Response;
-    try {
-      res = await fetch(url);
-    } catch {
+    const blob = await fetchAsBlob(url, useProxy);
+    if (await looksLikeHtml(blob)) {
       throw new Error(
-        `Couldn't fetch ${url}. The host may block cross-site downloads (CORS).`,
+        `${url} is a web page, not a direct image or .cbz/.zip file. Open the ` +
+          `page, then copy the direct image URLs (right-click an image → "Copy ` +
+          `image address") or a .cbz/.zip download link and paste those instead.`,
       );
     }
-    if (!res.ok) throw new Error(`Download failed (${res.status}) for ${url}`);
     const name = new URL(url).pathname.split("/").pop() || `page-${i + 1}`;
-    out.push(...(await blobToImages(name, await res.blob())));
+    const imgs = await blobToImages(name, blob);
+    if (imgs.length === 0) {
+      throw new Error(
+        `${url} didn't contain any images (need JPG/PNG/WebP or a .cbz/.zip).`,
+      );
+    }
+    out.push(...imgs);
   }
   return out.sort((a, b) => naturalSort(a.name, b.name));
 }
@@ -130,13 +189,16 @@ export interface ImportOptions {
   onProgress?: (p: ImportProgress) => void;
   /** Skip OCR (faster; pages display but have no text to read). */
   ocr?: boolean;
+  /** For URL imports: fall back to a public CORS proxy when a host blocks fetch. */
+  proxy?: boolean;
 }
 
 export async function importManga(opts: ImportOptions): Promise<Series> {
-  const { title, files = [], urls = [], onProgress, ocr = true } = opts;
+  const { title, files = [], urls = [], onProgress, ocr = true, proxy = false } =
+    opts;
 
   const images = urls.length
-    ? await urlsToImageBlobs(urls, onProgress)
+    ? await urlsToImageBlobs(urls, onProgress, proxy)
     : (onProgress?.({ phase: "extracting" }), await filesToImageBlobs(files));
   if (images.length === 0) {
     throw new Error("No image files found (need JPG/PNG/WebP or a .cbz/.zip).");

@@ -113,13 +113,14 @@ function Importer({ onImported }: { onImported: () => void }) {
   const [title, setTitle] = useState("");
   const [url, setUrl] = useState("");
   const [ocr, setOcr] = useState(true);
+  const [proxy, setProxy] = useState(false);
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState<ImportProgress | null>(null);
   const [error, setError] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const start = async (
-    args: { files?: File[]; urls?: string[] },
+    args: { files?: File[]; urls?: string[]; proxy?: boolean },
     fallbackName: string,
   ) => {
     setError(null);
@@ -169,7 +170,7 @@ function Importer({ onImported }: { onImported: () => void }) {
         return "My Manga";
       }
     })();
-    start({ urls }, fallback);
+    start({ urls, proxy }, fallback);
   };
 
   return (
@@ -221,6 +222,16 @@ function Importer({ onImported }: { onImported: () => void }) {
           Load from link
         </button>
       </div>
+      <label className="ctl ctl--check importer__proxy">
+        <input
+          type="checkbox"
+          checked={proxy}
+          onChange={(e) => setProxy(e.target.checked)}
+          disabled={busy}
+        />
+        Use a CORS proxy if the host blocks downloads (routes the link through a
+        third-party service)
+      </label>
 
       {progress && (
         <div className="importer__progress">
@@ -241,7 +252,9 @@ function Importer({ onImported }: { onImported: () => void }) {
       <p className="muted importer__hint">
         Everything stays on your device (saved in this browser) and works offline
         afterward. OCR runs locally — the first run downloads the English model.
-        Link loading only works if the host allows cross-site downloads (CORS).
+        Link loading needs a <em>direct</em> image or .cbz/.zip URL — not a reader
+        page. If the host blocks cross-site downloads (CORS), tick the proxy box
+        above to route just that fetch through a public proxy.
       </p>
     </section>
   );
