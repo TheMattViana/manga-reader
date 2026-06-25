@@ -40,6 +40,21 @@ npm run build      # typecheck + production build into dist/
 > they live under `content/library/`, which is gitignored. Don't push copyrighted
 > manga to GitHub; that's exactly what got bilingualmanga DMCA'd.
 
+### Option A — fetch from URLs you have rights to (local-only)
+
+`scripts/fetch.mjs` is a generic downloader: give it a job file listing page
+image URLs and it writes them into the ingest layout. It has **no scraper for
+any specific site** — you supply the URLs, and you're responsible for only
+fetching content you're licensed to use. Job files (`*.job.json`) and the output
+(`_staging/`) are gitignored.
+
+```bash
+cp scripts/fetch.example.json magi-sinbad.job.json   # edit: add your URLs
+node scripts/fetch.mjs --job magi-sinbad.job.json     # -> _staging/magi-sinbad
+```
+
+### Option B — ingest a folder you already have
+
 Use the ingest script to load a folder of page images into your local library:
 
 ```bash

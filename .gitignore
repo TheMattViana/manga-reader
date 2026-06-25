@@ -9,3 +9,7 @@ dist/
 # local. See scripts/ingest.mjs and README.md.
 content/library/
 content/manifest.local.json
+
+# Local fetch helper inputs/outputs — your URL lists and downloaded pages.
+*.job.json
+_staging/

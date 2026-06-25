@@ -1,0 +1,28 @@
+{
+  "_comment": "Copy to <name>.job.json (gitignored), fill in URLs you have the rights to fetch, then: node scripts/fetch.mjs --job <name>.job.json",
+  "out": "_staging/magi-sinbad",
+  "concurrency": 6,
+  "headers": {
+    "Referer": "https://example.com/",
+    "User-Agent": "Mozilla/5.0"
+  },
+  "chapters": [
+    {
+      "name": "01",
+      "en": [
+        "https://example.com/sinbad/ch01/en/001.jpg",
+        "https://example.com/sinbad/ch01/en/002.jpg"
+      ],
+      "jp": [
+        "https://example.com/sinbad/ch01/jp/001.jpg",
+        "https://example.com/sinbad/ch01/jp/002.jpg"
+      ]
+    },
+    {
+      "name": "02",
+      "enTemplate": "https://example.com/sinbad/ch02/en/{n}.jpg",
+      "enPages": 18,
+      "pad": 3
+    }
+  ]
+}
