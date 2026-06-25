@@ -1,9 +1,12 @@
 import { useMemo } from "react";
 import type { Page } from "../types";
 
-// Imported pages use blob:/data: URLs; sample pages use paths under /content.
+// Imported pages use blob:/data: URLs; sample pages use paths under /content,
+// resolved against the app base (root in dev, /manga-reader/ on Pages).
 function resolveSrc(image: string): string {
-  return /^(blob:|data:|https?:|\/)/.test(image) ? image : "/" + image;
+  return /^(blob:|data:|https?:|\/)/.test(image)
+    ? image
+    : import.meta.env.BASE_URL + image;
 }
 
 interface PageViewProps {

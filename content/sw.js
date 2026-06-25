@@ -22,10 +22,12 @@ self.addEventListener("fetch", (event) => {
           cache.put(req, res.clone());
           return res;
         } catch {
+          // Offline: fall back to the cached page, then the app shell at the
+          // registration scope (handles the /manga-reader/ base on Pages).
           return (
             (await cache.match(req)) ||
-            (await cache.match("/")) ||
-            (await cache.match("/index.html")) ||
+            (await cache.match(self.registration.scope)) ||
+            (await cache.match(self.registration.scope + "index.html")) ||
             Response.error()
           );
         }

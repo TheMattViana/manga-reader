@@ -1,6 +1,8 @@
 import type { Manifest, Series } from "./types";
 
-const BASE = "/"; // content/ is served at the web root (see vite.config.ts).
+// content/ is served under the app's base path (root in dev, /manga-reader/ on
+// GitHub Pages). BASE_URL always ends in a slash.
+const BASE = import.meta.env.BASE_URL;
 
 async function fetchJson<T>(path: string): Promise<T | null> {
   try {

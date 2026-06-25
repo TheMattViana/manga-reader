@@ -10,9 +10,12 @@ interface Selection {
   chapter: Chapter;
 }
 
-// blob:/data:/http/absolute pass through; sample covers live under /content.
+// blob:/data:/http/absolute pass through; sample covers live under /content,
+// resolved against the app base (root in dev, /manga-reader/ on Pages).
 function coverSrc(cover: string): string {
-  return /^(blob:|data:|https?:|\/)/.test(cover) ? cover : "/" + cover;
+  return /^(blob:|data:|https?:|\/)/.test(cover)
+    ? cover
+    : import.meta.env.BASE_URL + cover;
 }
 
 export function App() {
