@@ -48,6 +48,8 @@ export interface Series {
   cover?: string;
   /** True for the bundled original sample; helps the UI label demo content. */
   sample?: boolean;
+  /** True for series imported in-browser (stored locally, not from /content). */
+  imported?: boolean;
   chapters: Chapter[];
 }
 

@@ -1,6 +1,11 @@
 import { useMemo } from "react";
 import type { Page } from "../types";
 
+// Imported pages use blob:/data: URLs; sample pages use paths under /content.
+function resolveSrc(image: string): string {
+  return /^(blob:|data:|https?:|\/)/.test(image) ? image : "/" + image;
+}
+
 interface PageViewProps {
   page: Page;
   fit: "height" | "width";
@@ -29,7 +34,12 @@ export function PageView({
   return (
     <figure className={`page page--fit-${fit}`} style={{ aspectRatio: aspect }}>
       {label && <figcaption className="page__label">{label}</figcaption>}
-      <img className="page__img" src={"/" + page.image} alt="" draggable={false} />
+      <img
+        className="page__img"
+        src={resolveSrc(page.image)}
+        alt=""
+        draggable={false}
+      />
       <div className="page__overlay">
         {ordered.map((block, i) => {
           const [x, y, w, h] = block.bbox;

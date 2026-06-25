@@ -33,7 +33,29 @@ the library so the app works out of the box.
 npm run build      # typecheck + production build into dist/
 ```
 
-## Adding your own manga (local testing)
+## Reading on your phone (no terminal) — in-browser import + offline
+
+The app is a PWA: open it on your phone, import your own files, and it works
+offline afterward (e.g. on the road). Everything stays on the device.
+
+1. Open the deployed app in mobile Safari/Chrome and **Add to Home Screen**.
+2. On the home screen, tap **+ Add manga** and either:
+   - pick image files or a `.cbz`/`.zip` from your phone, or
+   - paste a `.cbz`/`.zip` URL (or image URLs, one per line) and **Load from link**.
+3. With *Read text aloud (OCR)* on, the app extracts the English text in the
+   browser (first run downloads the English model) and reads it aloud with bubble
+   highlights. Imported manga is saved in the browser (IndexedDB) and the app
+   shell is cached by a service worker, so it opens and reads **offline**.
+
+Notes:
+- **Link loading needs CORS.** A URL only works if its host allows cross-site
+  downloads. Files you host yourself, or a direct link with permissive CORS, work;
+  many sites block it — in that case download the file first and use the file
+  picker instead.
+- Bring content you have the rights to. The app never uploads your images
+  anywhere; OCR and storage are entirely local.
+
+## Adding your own manga (developer / local testing)
 
 > **Content policy.** This repo intentionally ships only the original sample.
 > Real volumes (e.g. the Magi series used for testing) are **never committed** —
