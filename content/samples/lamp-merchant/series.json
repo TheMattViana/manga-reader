@@ -1,0 +1,248 @@
+{
+  "id": "lamp-merchant",
+  "title": "The Lamp Merchant (sample)",
+  "cover": "samples/lamp-merchant/cover.svg",
+  "sample": true,
+  "chapters": [
+    {
+      "number": 1,
+      "title": "The Bargain",
+      "en": [
+        {
+          "image": "samples/lamp-merchant/en/001.svg",
+          "width": 800,
+          "height": 1200,
+          "blocks": [
+            {
+              "id": "p1b1",
+              "text": "A lamp! Half price today!",
+              "order": 1,
+              "bbox": [
+                0.1,
+                0.06666666666666667,
+                0.425,
+                0.13333333333333333
+              ]
+            },
+            {
+              "id": "p1b2",
+              "text": "Does it really grant wishes?",
+              "order": 2,
+              "bbox": [
+                0.45,
+                0.5583333333333333,
+                0.45,
+                0.15
+              ]
+            }
+          ]
+        },
+        {
+          "image": "samples/lamp-merchant/en/002.svg",
+          "width": 800,
+          "height": 1200,
+          "blocks": [
+            {
+              "id": "p2b1",
+              "text": "Only one way to find out.",
+              "order": 1,
+              "bbox": [
+                0.075,
+                0.07083333333333333,
+                0.475,
+                0.15833333333333333
+              ]
+            },
+            {
+              "id": "p2b2",
+              "text": "Here goes nothing...",
+              "order": 2,
+              "bbox": [
+                0.4625,
+                0.7,
+                0.425,
+                0.13333333333333333
+              ]
+            }
+          ]
+        },
+        {
+          "image": "samples/lamp-merchant/en/003.svg",
+          "width": 800,
+          "height": 1200,
+          "blocks": [
+            {
+              "id": "p3b1",
+              "text": "WHO DARES WAKE ME?",
+              "order": 1,
+              "bbox": [
+                0.2,
+                0.10833333333333334,
+                0.6,
+                0.2
+              ]
+            },
+            {
+              "id": "p3b2",
+              "text": "Um... a paying customer?",
+              "order": 2,
+              "bbox": [
+                0.125,
+                0.6708333333333333,
+                0.5,
+                0.15833333333333333
+              ]
+            }
+          ]
+        },
+        {
+          "image": "samples/lamp-merchant/en/004.svg",
+          "width": 800,
+          "height": 1200,
+          "blocks": [
+            {
+              "id": "p4b1",
+              "text": "Fine. One wish. Choose wisely.",
+              "order": 1,
+              "bbox": [
+                0.2125,
+                0.058333333333333334,
+                0.575,
+                0.18333333333333332
+              ]
+            },
+            {
+              "id": "p4b2",
+              "text": "I wish this story had a sequel!",
+              "order": 2,
+              "bbox": [
+                0.2,
+                0.6416666666666667,
+                0.6,
+                0.18333333333333332
+              ]
+            }
+          ]
+        }
+      ],
+      "jp": [
+        {
+          "image": "samples/lamp-merchant/jp/001.svg",
+          "width": 800,
+          "height": 1200,
+          "blocks": [
+            {
+              "id": "p1b1",
+              "text": "ランプだよ！本日半額！",
+              "order": 1,
+              "bbox": [
+                0.1,
+                0.06666666666666667,
+                0.425,
+                0.13333333333333333
+              ]
+            },
+            {
+              "id": "p1b2",
+              "text": "本当に願いが叶うの？",
+              "order": 2,
+              "bbox": [
+                0.45,
+                0.5583333333333333,
+                0.45,
+                0.15
+              ]
+            }
+          ]
+        },
+        {
+          "image": "samples/lamp-merchant/jp/002.svg",
+          "width": 800,
+          "height": 1200,
+          "blocks": [
+            {
+              "id": "p2b1",
+              "text": "確かめるしかないね。",
+              "order": 1,
+              "bbox": [
+                0.075,
+                0.07083333333333333,
+                0.475,
+                0.15833333333333333
+              ]
+            },
+            {
+              "id": "p2b2",
+              "text": "いくぞ……",
+              "order": 2,
+              "bbox": [
+                0.4625,
+                0.7,
+                0.425,
+                0.13333333333333333
+              ]
+            }
+          ]
+        },
+        {
+          "image": "samples/lamp-merchant/jp/003.svg",
+          "width": 800,
+          "height": 1200,
+          "blocks": [
+            {
+              "id": "p3b1",
+              "text": "我を起こすのは誰だ！",
+              "order": 1,
+              "bbox": [
+                0.2,
+                0.10833333333333334,
+                0.6,
+                0.2
+              ]
+            },
+            {
+              "id": "p3b2",
+              "text": "あの……お客さんです？",
+              "order": 2,
+              "bbox": [
+                0.125,
+                0.6708333333333333,
+                0.5,
+                0.15833333333333333
+              ]
+            }
+          ]
+        },
+        {
+          "image": "samples/lamp-merchant/jp/004.svg",
+          "width": 800,
+          "height": 1200,
+          "blocks": [
+            {
+              "id": "p4b1",
+              "text": "よかろう。願いは一つ。よく選べ。",
+              "order": 1,
+              "bbox": [
+                0.2125,
+                0.058333333333333334,
+                0.575,
+                0.18333333333333332
+              ]
+            },
+            {
+              "id": "p4b2",
+              "text": "続編が読みたい！",
+              "order": 2,
+              "bbox": [
+                0.2,
+                0.6416666666666667,
+                0.6,
+                0.18333333333333332
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

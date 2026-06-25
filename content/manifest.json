@@ -1,0 +1,4 @@
+{
+  "include": ["manifest.local.json"],
+  "series": ["samples/lamp-merchant/series.json"]
+}

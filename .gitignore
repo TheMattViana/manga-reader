@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.local
+*.tsbuildinfo
+.DS_Store
+
+# Local manga library — NOT committed. The repo only ships the original sample
+# under content/samples/. Real volumes (your own copies) live here and stay
+# local. See scripts/ingest.mjs and README.md.
+content/library/
+content/manifest.local.json
