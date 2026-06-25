@@ -4,6 +4,7 @@ import { loadLibrary } from "./content";
 import { loadImportedSeries, deleteImportedSeries } from "./db";
 import { importManga, type ImportProgress } from "./import";
 import { Reader } from "./components/Reader";
+import { OfflineHint } from "./components/OfflineHint";
 
 interface Selection {
   series: Series;
@@ -44,6 +45,7 @@ export function App() {
 
   return (
     <div className="library">
+      <OfflineHint />
       <header className="library__header">
         <h1>Manga Reader — Out Loud</h1>
         <p className="muted">
